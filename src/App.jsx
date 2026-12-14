@@ -55,7 +55,7 @@ function App() {
         <nav className="division-nav">
           {divisions.map(({ id, name, icon: Icon, color, number }) => (
             <button key={id} className={`division-nav-item ${selectedDivision === id ? "selected" : ""}`} onClick={() => openDivision(id)}>
-              <span className={`mini-icon ${color}"><Icon size={15}/></span><span>{name}</span><small>{number}</small>
+              <span className={`mini-icon ${color}`}><Icon size={15}/></span><span>{name}</span><small>{number}</small>
             </button>
           ))}
         </nav>
