@@ -14,6 +14,25 @@ const divisions = [
   { id: "artillery", number: "05", name: "ARTILLERY", subtitle: "Financial Development", mission: "Secure today. Build tomorrow.", icon: Landmark, color: "artillery", remit: "Money · Security · Wealth creation", state: "AWAITING BASELINE", metric: "—", metricLabel: "Financial readiness" }
 ];
 
+const officialEmblems = {
+  army: "https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Army%20Insignia%20circular.svg",
+  navy: "https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Navy%20Insignia%20(2022).svg",
+  airforce: "https://commons.wikimedia.org/wiki/Special:FilePath/IAF%20Crest.svg"
+};
+
+function DivisionEmblem({ id, Icon, className = "" }) {
+  const official = officialEmblems[id];
+  if (official) {
+    return <span className={`division-emblem official-emblem ${id} ${className}`}>
+      <img src={official} alt={`${id === "airforce" ? "Indian Air Force" : id === "army" ? "Indian Army" : "Indian Navy"} official insignia`} />
+    </span>;
+  }
+  return <span className={`division-emblem custom-emblem ${id} ${className}`}>
+    <span className="emblem-inner"><Icon size={25} strokeWidth={1.45}/></span>
+    <span className="emblem-stars">✦ · ✦</span>
+  </span>;
+}
+
 const navItems = [
   { label: "Headquarters", icon: Compass, id: "home" },
   { label: "Commitments", icon: CheckCircle2, id: "commitments" },
@@ -55,7 +74,7 @@ function App() {
         <nav className="division-nav">
           {divisions.map(({ id, name, icon: Icon, color, number }) => (
             <button key={id} className={`division-nav-item ${selectedDivision === id ? "selected" : ""}`} onClick={() => openDivision(id)}>
-              <span className={`mini-icon ${color}`}><Icon size={15}/></span><span>{name}</span><small>{number}</small>
+              <DivisionEmblem id={id} Icon={Icon} className="mini-emblem"/><span>{name}</span><small>{number}</small>
             </button>
           ))}
         </nav>
@@ -112,7 +131,7 @@ function App() {
                 <button className={`division-card ${color}`} key={id} onClick={() => openDivision(id)}>
                   <div className="card-top"><span className="division-index">DIVISION / {number}</span><span className="status-pill"><i/>{state}</span></div>
                   <div className="card-main">
-                    <div className="division-icon"><Icon size={23} strokeWidth={1.55}/></div>
+                    <DivisionEmblem id={id} Icon={Icon} className="card-emblem"/>
                     <div className="division-titles"><h3>{name}</h3><div className="division-subtitle">{subtitle}</div></div>
                     <span className="card-arrow"><ArrowUpRight size={17}/></span>
                   </div>
@@ -149,7 +168,7 @@ function App() {
           </>}
 
           {active === "division" && currentDivision && <section className={`detail-panel ${currentDivision.color}`}>
-            <div className="detail-hero"><div className="division-icon large"><currentDivision.icon size={30}/></div><div><div className="section-kicker">DIVISION PROFILE / {currentDivision.number}</div><h2>{currentDivision.name}</h2><p>{currentDivision.mission}</p></div><span className="detail-state">{currentDivision.state}</span></div>
+            <div className="detail-hero"><DivisionEmblem id={currentDivision.id} Icon={currentDivision.icon} className="detail-emblem"/><div><div className="section-kicker">DIVISION PROFILE / {currentDivision.number}</div><h2>{currentDivision.name}</h2><p>{currentDivision.mission}</p></div><span className="detail-state">{currentDivision.state}</span></div>
             <div className="detail-grid"><div className="detail-stat"><span>OPERATIONAL STATUS</span><strong>NOT ACTIVATED</strong></div><div className="detail-stat"><span>MISSION RECORD</span><strong>NOT STARTED</strong></div><div className="detail-stat"><span>COMMITMENTS</span><strong>0 ACTIVE</strong></div></div>
             <div className="detail-section"><div className="section-kicker">DIVISION MANDATE</div><h3>{currentDivision.remit}</h3><p>{currentDivision.mission} This division will operate as part of the integrated command network, with RAW coordinating cross-division support where required.</p></div>
             <div className="setup-notice"><Sparkles size={18}/><div><strong>Baseline establishment is the next phase.</strong><p>Assessment, objectives, workflows and commitment tracking will be configured before this division is activated. No baseline or progress has been assumed.</p></div></div>
