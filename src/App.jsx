@@ -79,7 +79,7 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-emblem"><Radar size={17}/><div><strong>RAW</strong><span>STRATEGIC OVERSIGHT</span></div><i/></div>
+          <div className="sidebar-emblem"><DivisionEmblem id="raw" Icon={Radar} className="raw-emblem"/><div><strong>RAW</strong><span>STRATEGIC OVERSIGHT</span></div><i/></div>
           <div className="system-status"><span className="status-dot"/> CORE SYSTEM INITIALISED</div>
           <div className="version">BUILD 0.2.0 <span>·</span> WEB COMMAND</div>
         </div>
