@@ -5,3 +5,28 @@
 @media(max-width:1220px){.page-content{padding:27px 25px 22px}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.command-strip{grid-template-columns:150px 1fr}.division-card{min-height:218px}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .25s;width:280px}.sidebar.sidebar-open{transform:translateX(0)}.mobile-backdrop{display:block;position:fixed;inset:0;background:#000a;border:0;z-index:15}.mobile-close{display:grid;margin-left:auto}.main-area{margin-left:0}.topbar{height:56px;padding:0 15px}.menu-toggle{display:grid}.breadcrumb{margin-left:4px;font-size:7px;gap:6px}.topbar-right{gap:11px}.secure-indicator{display:none}.page-content{padding:22px 15px 19px}.page-overline{margin-bottom:21px;font-size:7px}.welcome-row{align-items:flex-start;gap:10px}.welcome-row h1{font-size:34px;line-height:1}.welcome-copy{font-size:9px;line-height:1.5;max-width:310px}.readiness-stamp{padding:8px;margin-top:7px;gap:0}.stamp-ring{display:none}.readiness-stamp span{font-size:6px}.readiness-stamp strong{font-size:7px}.readiness-stamp small{font-size:6px}.briefing-panel{padding:13px 34px 13px 12px;gap:9px;align-items:flex-start}.briefing-visual{width:38px;flex-basis:38px}.briefing-radar{width:34px;height:34px}.briefing-visual>span{font-size:6px}.briefing-heading{font-size:7px;flex-wrap:wrap;gap:5px}.briefing-content h2{font-size:17px}.briefing-content p{font-size:9px}.briefing-index{display:none}.command-strip{grid-template-columns:1fr;gap:11px;padding:12px}.strip-metrics{border-left:0;border-top:1px solid #34434a;padding-top:10px}.strip-metrics>div{padding:0 7px}.strip-metrics>div:first-child{padding-left:0}.strip-metrics span{font-size:6px;min-height:17px}.strip-metrics strong{font-size:18px}.strip-metrics small{font-size:5px}.division-grid{grid-template-columns:1fr}.division-card{min-height:210px}.lower-grid{grid-template-columns:1fr}.page-footer{gap:10px;line-height:1.6;flex-direction:column}.detail-grid{grid-template-columns:1fr}.detail-panel{padding:16px}.detail-state{font-size:6px;padding:5px}.detail-hero{gap:10px}.detail-hero h2{font-size:25px}.section-count{font-size:17px}.panel{padding:15px}.timeline-item{grid-template-columns:43px 16px 1fr auto;gap:7px}.timeline-item:not(:last-child):after{left:50px}}
 @media(min-width:761px) and (max-width:980px){.sidebar{width:225px;padding-left:12px;padding-right:12px}.main-area{margin-left:225px}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-content{padding-left:19px;padding-right:19px}.topbar{padding:0 20px}.command-strip{grid-template-columns:1fr;gap:12px}.strip-metrics{border-left:0;border-top:1px solid #34434a;padding-top:10px}}
+
+
+/* Division insignia system */
+.division-emblem{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}
+.official-emblem{background:radial-gradient(circle at 50% 35%,#26343b,#101a21 72%);border:1px solid #59636a;box-shadow:inset 0 0 18px #d5b27312,0 5px 16px #0005}
+.official-emblem img{display:block;width:100%;height:100%;object-fit:contain;padding:9%;filter:drop-shadow(0 2px 3px #0008)}
+.official-emblem.army{border-radius:50%;border-color:#92744b;background:radial-gradient(circle,#493528,#1b201e 74%)}
+.official-emblem.navy{border-radius:13px;border-color:#6c9cb0;background:radial-gradient(circle,#1d3c4b,#111c26 76%)}
+.official-emblem.airforce{border-radius:12px 12px 17px 17px;border-color:#7994b5;background:radial-gradient(circle,#293c55,#111c29 76%)}
+.custom-emblem{border:1px solid currentColor;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffffff12,transparent 65%),#121c24;box-shadow:inset 0 0 0 4px #ffffff06,inset 0 0 18px #0008,0 5px 16px #0005}
+.custom-emblem .emblem-inner{width:72%;height:72%;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;background:#ffffff06}
+.custom-emblem .emblem-stars{position:absolute;bottom:8%;font:8px 'IBM Plex Mono';letter-spacing:2px;opacity:.8}
+.custom-emblem.special{color:var(--special);border-radius:11px 11px 18px 18px;clip-path:polygon(50% 0,94% 17%,88% 72%,50% 100%,12% 72%,6% 17%)}
+.custom-emblem.artillery{color:var(--artillery);border-radius:50%}
+.mini-emblem{width:29px;height:29px}
+.mini-emblem.official-emblem img{padding:12%}
+.mini-emblem.custom-emblem .emblem-inner{width:70%;height:70%}
+.mini-emblem.custom-emblem svg{width:14px;height:14px}
+.card-emblem{width:58px;height:58px}
+.detail-emblem{width:82px;height:82px}
+.detail-emblem.custom-emblem svg{width:34px;height:34px}
+.card-emblem.official-emblem img{padding:10%}
+.card-emblem.navy img,.detail-emblem.navy img{padding:7% 15%}
+.detail-emblem.navy img{padding:6% 14%}
+@media(max-width:640px){.card-emblem{width:52px;height:52px}.detail-emblem{width:66px;height:66px}}
