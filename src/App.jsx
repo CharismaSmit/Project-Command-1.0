@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   Activity, Airplay, ArrowUpRight, BarChart3, Bell, BookOpen, BrainCircuit,
   CalendarDays, CheckCircle2, ChevronRight, CircleDot, Compass, Crosshair,
